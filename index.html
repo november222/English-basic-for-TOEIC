@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Học TOEIC Từng Ngày</title>
-<meta name="claude:search" content="Ứng dụng học TOEIC từ cơ bản cho người Việt: 56 buổi học, mỗi buổi gồm 10 từ vựng có phiên âm IPA, tiếng Hàn và tiếng Việt, bài giảng ngữ pháp, bài tập chấm tự động, luyện nghe bằng giọng đọc. Giao diện có thanh bên và các tab trên máy tính, thanh điều hướng dưới cùng trên điện thoại. Tích hoàn thành từng buổi để theo dõi tiến độ.">
+<meta name="claude:search" content="Ứng dụng học TOEIC từ cơ bản cho người Việt: 56 buổi học, mỗi buổi gồm 10 từ vựng có phiên âm IPA, tiếng Hàn và tiếng Việt, bài giảng ngữ pháp, bài tập chấm tự động, luyện nghe bằng giọng đọc, và phần hướng dẫn đọc phiên âm IPA cho người Việt. Giao diện có thanh bên và các tab trên máy tính, thanh điều hướng dưới cùng trên điện thoại. Tích hoàn thành từng buổi để theo dõi tiến độ.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans:wght@400;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -191,6 +191,38 @@ details.rev summary{cursor:pointer;font-weight:500}
 .qz .big{display:flex;gap:.7rem;align-items:center;margin:.4rem 0}
 .foot{display:flex;justify-content:space-between;gap:.75rem;margin-top:1.25rem;flex-wrap:wrap}
 .sync{font-size:.75rem;line-height:1.4}
+
+/* ---- phiên âm ---- */
+.itabs{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 0 .6rem;margin-bottom:.5rem;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.itab{white-space:nowrap;padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;flex:none}
+.itab:hover{border-color:var(--accent)}
+.itab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:.6rem 0 1rem}
+.sc{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.8rem;border:1px solid var(--line);border-radius:14px;padding:.8rem;background:var(--card)}
+.sym{width:4.2rem;min-height:4.2rem;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--accent);font-family:var(--ipa);font-size:1.7rem;font-weight:600;display:grid;place-content:center;padding:.2rem;text-align:center;line-height:1.15;align-self:start}
+.sym.long{font-size:1rem}
+.sym:hover{border-color:var(--accent)}
+.sb p{margin:.4rem 0 0;font-size:.9rem}
+.vn{font-weight:600;margin-top:.45rem}
+.chips2{display:flex;flex-wrap:wrap;gap:.4rem}
+.wchip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.25rem .75rem .25rem .55rem;font-size:.9rem}
+.wchip svg{width:.95rem;height:.95rem;fill:var(--accent);flex:none}
+.wchip:hover{background:var(--soft)}
+.wchip .ipa{font-family:var(--ipa);color:var(--accent);font-size:.85rem}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem;margin:.6rem 0 1.2rem}
+.tile{display:grid;gap:.1rem;justify-items:center;padding:.7rem .4rem;border:1px solid var(--line);border-radius:12px;background:var(--card);text-align:center}
+.tile:hover{border-color:var(--accent);background:var(--soft)}
+.tile .s{font-family:var(--ipa);font-size:1.6rem;color:var(--accent);font-weight:600;line-height:1.1}
+.tile .w{font-weight:600;font-size:.9rem}
+.tile .i{font-family:var(--ipa);font-size:.75rem;color:var(--muted)}
+.pq{border:1px solid var(--line);border-radius:14px;padding:1rem;background:var(--soft);margin:.6rem 0 1rem}
+.pq .opts2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.7rem 0}
+.pq .opts2 .opt{justify-content:center;font-weight:600;font-size:1.05rem;margin:0}
+.chk2{width:1.3rem;height:1.3rem;accent-color:var(--ok);flex:none}
+.plan{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem 0;border-top:1px solid var(--line)}
+.plan:first-of-type{border-top:0}
+.plan b{display:block}
+.promo{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 1.25rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--sh)}
 /* ---- thanh dưới (điện thoại) ---- */
 .tabbar{display:none}
 @media (max-width:1100px){
@@ -206,8 +238,8 @@ details.rev summary{cursor:pointer;font-weight:500}
   .mtop .tbtn span{display:none}
   .mtop .tbtn{background:var(--card);border:1px solid var(--line);color:var(--ink)}
   .main{padding-block:.75rem 6rem}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:.3rem max(.4rem,env(safe-area-inset-left,0px)) calc(.3rem + env(safe-area-inset-bottom,0px)) max(.4rem,env(safe-area-inset-right,0px))}
-  .tabbar a{display:grid;justify-items:center;gap:.1rem;padding:.35rem .1rem;text-decoration:none;color:var(--muted);font-size:.68rem;font-weight:600;border-radius:10px}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:.3rem max(.4rem,env(safe-area-inset-left,0px)) calc(.3rem + env(safe-area-inset-bottom,0px)) max(.4rem,env(safe-area-inset-right,0px))}
+  .tabbar a{display:grid;justify-items:center;gap:.1rem;padding:.35rem .1rem;text-decoration:none;color:var(--muted);font-size:.62rem;font-weight:600;border-radius:10px;text-align:center}
   .tabbar a.on{color:var(--accent)}
   .tabbar .ic{width:1.35rem;height:1.35rem}
   .hero{grid-template-columns:1fr;justify-items:center;text-align:center;padding:1.2rem}
@@ -216,7 +248,7 @@ details.rev summary{cursor:pointer;font-weight:500}
   .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem}
   .tab{flex-direction:column;gap:.2rem;padding:.5rem .2rem;text-align:center}
   .tab .tl{font-size:.74rem;white-space:normal}.tab .tm{display:none}
-  .wgrid,.listen{grid-template-columns:1fr}
+  .wgrid,.listen,.sgrid{grid-template-columns:1fr}
   h1{font-size:1.5rem}
   .panel{padding:1rem}
 }
@@ -247,6 +279,7 @@ const ICONS={
   play:'M7 4l13 8-13 8z',
   book:'M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM4 16a4 4 0 0 1 4-4h12',
   list:'M4 6h16M4 12h10M4 18h16',
+  chat:'M4 5h16v11H9l-5 4z',
   pen:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
   sun:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5'
 };
@@ -257,7 +290,7 @@ const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
 const plain=s=>String(s).replace(/\*\*/g,'');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let D=null,DAYS=[];const STEPN=4;
+let D=null,DAYS=[],IPA=null;const STEPN=4;
 let currentDay=0,curTab=0,section='home';
 
 /* ---------- Giao diện sáng/tối ---------- */
@@ -270,17 +303,18 @@ try{const t=localStorage.getItem(TH);if(t==='light'||t==='dark')theme=t}catch(e)
 
 /* ---------- Lưu tiến độ ---------- */
 const LS='toeic-progress-v1';
-let S={steps:{},scores:{},quiz:{}};
+let S={steps:{},scores:{},quiz:{},ipa:'0000000000'};
 let docRef=null,saveT=null;
-function loadLocal(){try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x&&typeof x==='object')S=Object.assign({steps:{},scores:{},quiz:{}},x)}catch(e){}}
+function loadLocal(){try{const x=JSON.parse(localStorage.getItem(LS)||'null');if(x&&typeof x==='object')S=Object.assign({steps:{},scores:{},quiz:{},ipa:'0000000000'},x)}catch(e){}}
 function mergeIn(o){
   if(!o||typeof o!=='object')return;
   for(const [d,v] of Object.entries(o.steps||{})){const a=(S.steps[d]||'0000').split('');String(v).split('').forEach((c,i)=>{if(c==='1')a[i]='1'});S.steps[d]=a.join('')}
   for(const [k,v] of Object.entries(o.scores||{}))S.scores[k]=Math.max(S.scores[k]||0,v|0);
   for(const [k,v] of Object.entries(o.quiz||{}))S.quiz[k]=Math.max(S.quiz[k]||0,v|0);
+  if(o.ipa){const a=(S.ipa||'0000000000').split('');String(o.ipa).split('').forEach((c,i)=>{if(c==='1')a[i]='1'});S.ipa=a.join('')}
 }
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}clearTimeout(saveT);saveT=setTimeout(pushDb,800)}
-async function pushDb(){if(!docRef)return;try{await docRef.set({steps:S.steps,scores:S.scores,quiz:S.quiz,updated:Date.now()})}catch(e){setSync('local')}}
+async function pushDb(){if(!docRef)return;try{await docRef.set({steps:S.steps,scores:S.scores,quiz:S.quiz,ipa:S.ipa,updated:Date.now()})}catch(e){setSync('local')}}
 function setSync(m){const t=m==='cloud'?'Tiến độ lưu vào tài khoản của bạn.':'Tiến độ lưu trong trình duyệt này.';$('#sync').textContent=t;$('#sync2').textContent=t}
 async function initDb(){
   setSync('local');
@@ -293,7 +327,7 @@ async function initDb(){
     const snap=await Promise.race([ref.get(),sleep(10000).then(()=>null)]);
     docRef=ref;
     if(snap&&snap.exists){mergeIn(snap.data());try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-    setSync('cloud');updateSide();if(section==='home'||section==='lessons'||section==='exams')route(true);else if(currentDay)refreshDone(currentDay);pushDb();
+    setSync('cloud');updateSide();if(section==='home'||section==='lessons'||section==='exams'||section==='ipa')route(true);else if(currentDay)refreshDone(currentDay);pushDb();
   }catch(e){docRef=null;setSync('local')}
 }
 
@@ -331,7 +365,7 @@ function ring(pct,size,w,track,col){
 /* ---------- Thanh bên / thanh dưới ---------- */
 function navItems(){
   const nx=nextDay();
-  return [['home','#','Tổng quan','home'],['play',nx?'#day-'+nx.d:'#day-56','Buổi học','day'],['book','#lessons','Bài giảng','lessons'],['list','#vocab','Từ vựng','vocab'],['pen','#exams','Bài tập','exams']];
+  return [['home','#','Tổng quan','home'],['play',nx?'#day-'+nx.d:'#day-56','Buổi học','day'],['book','#lessons','Bài giảng','lessons'],['list','#vocab','Từ vựng','vocab'],['pen','#exams','Bài tập','exams'],['chat','#ipa','Phiên âm','ipa']];
 }
 function updateSide(){
   const done=totalDone(),pct=Math.round(done/DAYS.length*100);
@@ -351,6 +385,7 @@ function viewHome(){
   <p>${nx?(done?`Buổi tiếp theo: <b>${nx.d}. ${esc(nx.theme)}</b>.`:'Bắt đầu với buổi 1: từ vựng công sở, bài giảng to be, nghe và làm bài.'):'Bạn đã hoàn thành cả 8 tuần. Làm một đề thi thử đầy đủ để biết điểm thật.'}</p>
   ${nx?`<a class="btn cta" href="#day-${nx.d}">${done?'Tiếp tục học':'Bắt đầu học'}</a>`:''}</div></div>
   <div class="stats"><div class="stat"><b>${done}</b><span>buổi hoàn thành</span></div><div class="stat"><b>${words}</b><span>từ đã học</span></div><div class="stat"><b>${avg===null?'–':avg+'%'}</b><span>điểm bài tập trung bình</span></div></div>
+  <div class="promo"><span><b>Chưa chắc cách đọc phiên âm?</b><br><span class="muted small">Hướng dẫn đọc IPA cho người Việt: nguyên âm, phụ âm, trọng âm, đuôi -s và -ed, có nghe mẫu.</span></span><a class="btn sm" href="#ipa">Mở phần Phiên âm</a></div>
   <h2>Lộ trình 8 tuần</h2>
   <div class="legend"><span>Ô vuông: buổi học</span><span>Ô tròn: buổi bài tập</span><span>Xanh: đã xong</span><span>Nét đứt: đang học dở</span></div><div class="weeks">`;
   for(const w of D.weeks){
@@ -422,6 +457,9 @@ function renderLesson(l){
     else if(k==='ex')h+=`<div class="tw"><table class="lt"><tr><th>Ví dụ (bấm loa để nghe)</th><th>Nghĩa tiếng Việt</th></tr>${b[1].map(r=>`<tr><td><div class="exr"><button class="spk" data-say="${esc(plain(r[0]))}" aria-label="Nghe câu">${SPK}</button><span>${fmt(r[0])}</span></div></td><td>${fmt(r[1])}</td></tr>`).join('')}</table></div>`;
     else if(k==='bad')h+=`<h4>Lỗi hay gặp</h4><div class="tw"><table class="lt"><tr><th>Sai</th><th>Đúng</th><th>Vì sao</th></tr>${b[1].map(r=>`<tr><td class="sai">${fmt(r[0])}</td><td class="dung">${fmt(r[1])}</td><td>${fmt(r[2])}</td></tr>`).join('')}</table></div>`;
     else if(k==='tip')h+=`<div class="tip"><b>Mẹo TOEIC:</b> ${fmt(b[1])}</div>`;
+    else if(k==='wl')h+=`<h4>${esc(b[1])}</h4><div class="chips2">${b[2].map(e=>chip(e[0],e[1])).join('')}</div>`;
+    else if(k==='wtbl')h+=`<div class="tw"><table class="lt"><tr>${b[1].map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${b[2].map(r=>`<tr>${r.map(c=>Array.isArray(c)?`<td><div class="chips2">${c.map(e=>chip(e[0],e[1])).join('')}</div></td>`:`<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    else if(k==='box')h+=`<div class="tip"><b>${esc(b[1])}:</b> ${fmt(b[2])}</div>`;
     else if(k==='rev')h+=`<h4>${esc(b[1])}</h4>`+b[2].map(r=>`<details class="rev"><summary>${esc(r[0])}</summary><p>${fmt(r[1])}</p></details>`).join('');
   }
   return h+'</div>';
@@ -542,8 +580,9 @@ function viewDay(d,tab){
   <aside class="rail" id="rail" aria-label="Các buổi trong tuần">${railHtml(d)}</aside></div>`;
   return h;
 }
-function showTab(i){
+function showTab(i,top){
   curTab=i;
+  if(top)window.scrollTo(0,0);
   document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=(+p.dataset.panel!==i));
   document.querySelectorAll('.tab').forEach(t=>{t.classList.toggle('on',+t.dataset.tab===i);t.setAttribute('aria-selected',+t.dataset.tab===i)});
 }
@@ -563,6 +602,60 @@ function afterDay(d){
   refreshDone(d);showTab(curTab);
 }
 
+
+/* ---------- Hướng dẫn đọc phiên âm ---------- */
+const IPATABS=[['intro','Nhập môn'],['vowels','Nguyên âm'],['diphthongs','Nguyên âm đôi'],['consonants','Phụ âm'],['stress','Trọng âm'],['endings','Đuôi -s, -ed'],['errors','Lỗi và cặp từ'],['chart','Bảng tra nhanh'],['practice','Luyện tập']];
+function sayFor(w){return /\(n\)/.test(w)?'a '+w.replace(/\s*\(.*\)/,''):/\(v\)/.test(w)?'to '+w.replace(/\s*\(.*\)/,''):w}
+function chip(w,ipa){return `<button class="wchip" type="button" data-say="${esc(sayFor(w))}">${SPK}<b>${esc(w)}</b>${ipa?`<span class="ipa">${esc(ipa)}</span>`:''}</button>`}
+function symCard(c){
+  const f=c.ex[0][0];
+  return `<div class="sc"><button class="sym ${c.sym.length>4?'long':''}" type="button" data-say="${esc(sayFor(f))}" aria-label="Nghe ví dụ ${esc(f)}">${esc(c.sym)}</button><div class="sb"><div class="chips2">${c.ex.map(e=>chip(e[0],e[1])).join('')}</div>${c.vn?`<div class="vn">${esc(c.vn)}</div>`:''}<p>${esc(c.tip)}</p></div></div>`;
+}
+function viewIpa(tab){
+  if(!IPA)return '<p>Không tải được phần phiên âm. Hãy tải lại trang.</p>';
+  if(!IPATABS.some(t=>t[0]===tab))tab='intro';
+  let h=`<span class="eyebrow">Hướng dẫn</span><h1>Đọc phiên âm IPA</h1><p class="muted">Dành cho người Việt, kiểu phát âm Mỹ. Bấm vào bất kỳ ký hiệu, từ hay nút loa để nghe.</p>
+  <nav class="itabs" aria-label="Các mục phiên âm">${IPATABS.map(t=>`<a class="itab ${t[0]===tab?'on':''}" href="#ipa-${t[0]}">${t[1]}</a>`).join('')}</nav><section class="panel">`;
+  if(tab==='intro')h+=renderLesson({title:'IPA là gì và đọc thế nào?',blocks:IPA.intro});
+  else if(tab==='vowels')h+=`<div class="lesson-t">Nguyên âm đơn</div><p>Nguyên âm là âm phát ra khi không có gì cản trở luồng hơi. Điều khác biệt lớn với tiếng Việt: tiếng Anh phân biệt nguyên âm <b>dài</b> và <b>ngắn</b>, và nghĩa của từ thay đổi theo đó (ship khác sheep).</p><div class="sgrid">${IPA.vowels.map(symCard).join('')}</div><div class="tip"><b>Cặp hay nhầm nhất:</b> iː / ɪ (sheep / ship), uː / ʊ (pool / pull), e / æ (bed / bad), ʌ / æ (cup / cap). Luyện nghe ở mục <a href="#ipa-errors">Lỗi và cặp từ</a>.</div>`;
+  else if(tab==='diphthongs')h+=`<div class="lesson-t">Nguyên âm đôi và nguyên âm + r</div><p>Nguyên âm đôi gồm hai âm nối liền, đọc trượt từ âm này sang âm kia trong <b>một</b> nhịp. Âm đầu to và dài hơn, âm sau lướt nhẹ.</p><div class="sgrid">${IPA.diph.map(symCard).join('')}</div>`;
+  else if(tab==='consonants')h+=`<div class="lesson-t">Phụ âm</div><div class="tip"><b>Mẹo phân biệt âm rung và không rung:</b> đặt ngón tay lên cổ họng. Âm hữu thanh (rung): b, d, g, v, z, ʒ, dʒ, ð. Âm vô thanh (không rung): p, t, k, f, s, ʃ, tʃ, θ. Chúng đi thành cặp: p/b, t/d, k/g, f/v, s/z, ʃ/ʒ, tʃ/dʒ, θ/ð.</div><h4>Giống hoặc gần giống tiếng Việt</h4><div class="sgrid">${IPA.consSame.map(symCard).join('')}</div><h4>Các âm cần chú ý</h4><div class="sgrid">${IPA.consNew.map(symCard).join('')}</div>`;
+  else if(tab==='stress')h+=renderLesson({title:'Trọng âm: yếu tố quyết định nghe có giống người bản xứ hay không',blocks:IPA.stress});
+  else if(tab==='endings')h+=renderLesson({title:'Cách đọc đuôi -s/-es và -ed (rất hay gặp trong TOEIC)',blocks:IPA.endings});
+  else if(tab==='errors'){
+    h+=`<div class="lesson-t">Lỗi hay gặp của người Việt</div>${IPA.errors.map(e=>`<div class="plan"><div><b>${esc(e.a)}</b><span class="muted">${esc(e.b)}</span></div></div>`).join('')}
+    <h3 style="margin-top:1.5rem">Nghe và phân biệt từng cặp</h3><p class="muted small">Bấm hai nút loa để nghe sự khác biệt. Đọc to từng cặp, rồi tự nghe lại.</p>
+    <div class="tw"><table class="lt"><tr><th>Từ 1</th><th>Từ 2</th><th>Điểm khác</th></tr>${IPA.pairs.map(p=>`<tr><td>${chip(p.w1[0],p.w1[1])}</td><td>${chip(p.w2[0],p.w2[1])}</td><td>${esc(p.note)}</td></tr>`).join('')}</table></div>
+    <h3 style="margin-top:1.5rem">Luyện tai: bạn nghe thấy từ nào?</h3><div class="pq" id="pq"><p class="muted small" style="margin-top:0">Máy đọc ngẫu nhiên một từ trong cặp. Hãy chọn từ bạn nghe được.</p><button class="btn sm" type="button" data-pq="start">Bắt đầu</button></div>`;
+  }
+  else if(tab==='chart'){
+    const tiles=a=>`<div class="tgrid">${a.map(r=>`<button class="tile" type="button" data-say="${esc(r[0])}"><span class="s">${esc(r[2])}</span><span class="w">${esc(r[0])}</span><span class="i">${esc(r[1])}</span></button>`).join('')}</div>`;
+    h+=`<div class="lesson-t">Bảng tra nhanh</div><p class="muted">Bấm vào ô để nghe từ ví dụ của âm đó.</p><h4>Nguyên âm</h4>${tiles(IPA.quickV)}<h4>Phụ âm</h4>${tiles(IPA.quickC)}<p class="muted small">Dấu: ˈ nhấn chính · ˌ nhấn phụ · ː nguyên âm dài.</p>`;
+  }
+  else if(tab==='practice'){
+    const done=(S.ipa||'').split('').filter(c=>c==='1').length;
+    h+=`<div class="lesson-t">Luyện đọc 12 từ công sở</div><div class="tw"><table class="lt"><tr><th>Từ</th><th>Phiên âm</th><th>Chia âm tiết (HOA = nhấn)</th><th>Ghi chú</th></tr>${IPA.words.map(w=>`<tr><td>${chip(w.w,'')}</td><td style="font-family:var(--ipa);color:var(--accent)">${esc(w.ipa)}</td><td>${esc(w.syl)}</td><td>${esc(w.note)}</td></tr>`).join('')}</table></div><p class="muted small">Cách chia âm tiết bằng chữ cái chỉ giúp hình dung nhịp nhấn; hãy dựa vào phiên âm IPA và nghe mẫu để đọc chính xác.</p>
+    <h3 style="margin-top:1.5rem">Lộ trình 10 ngày, mỗi ngày 10 phút <span class="pill ${done===10?'ok':''}" id="ipacount">${done}/10</span></h3>${IPA.plan.map((p,i)=>`<label class="plan"><input class="chk2" type="checkbox" data-ipaplan="${i}" ${(S.ipa||'')[i]==='1'?'checked':''}><span><b>${esc(p.d)}</b><span class="muted">${esc(p.t)}</span></span></label>`).join('')}`;
+  }
+  return h+'</section>';
+}
+let pqs={pair:null,pick:0,score:0,n:0};
+function pqRender(state,msg){
+  const el=document.getElementById('pq');if(!el||!IPA)return;
+  const p=pqs.pair;
+  el.innerHTML=`<div class="muted small">Đã làm ${pqs.n} câu · đúng ${pqs.score}</div><div class="tools" style="margin:.5rem 0"><button class="spk" type="button" data-say="${esc(sayFor((pqs.pick?p.w2:p.w1)[0]))}" aria-label="Nghe lại" style="width:3rem;height:3rem">${SPK}</button><span>Bạn nghe thấy từ nào?</span></div><div class="opts2"><button class="opt" type="button" data-pq="0">${esc(p.w1[0])}</button><button class="opt" type="button" data-pq="1">${esc(p.w2[0])}</button></div><div class="fb" aria-live="polite">${msg||''}</div>${state==='answered'?'<button class="btn sm" type="button" data-pq="next">Câu tiếp</button>':''}`;
+}
+function pqNext(){
+  pqs.pair=IPA.pairs[Math.floor(Math.random()*IPA.pairs.length)];pqs.pick=Math.random()<.5?0:1;pqs.locked=false;
+  pqRender('ask','');say((pqs.pick?pqs.pair.w2:pqs.pair.w1)[0]);
+}
+function pqAnswer(i){
+  if(pqs.locked)return;pqs.locked=true;pqs.n++;const ok=i===pqs.pick;if(ok)pqs.score++;
+  const p=pqs.pair;
+  pqRender('answered',`${ok?'<b style="color:var(--ok)">Đúng.</b>':'<b style="color:var(--bad)">Chưa đúng.</b>'} Từ vừa đọc: <b>${esc((pqs.pick?p.w2:p.w1)[0])}</b> <span style="font-family:var(--ipa)">${esc((pqs.pick?p.w2:p.w1)[1])}</span>. Cặp này khác nhau ở: ${esc(p.note)}.`);
+  const b=document.querySelectorAll('#pq .opts2 .opt');b.forEach((x,j)=>{x.classList.add('locked');if(j===pqs.pick)x.classList.add('good');else if(j===i)x.classList.add('wrong')});
+}
+
 /* ---------- Điều hướng ---------- */
 function route(keep){
   if(!D)return;
@@ -576,6 +669,7 @@ function route(keep){
     curTab=tab<0?0:tab;
     app.innerHTML=viewDay(d,curTab);afterDay(d);
   }else if((m=/^exam-(\d+)$/.exec(hash))){section='exams';currentDay=0;app.innerHTML=viewExam(+m[1])}
+  else if(hash==='ipa'||/^ipa-[a-z]+$/.test(hash)){section='ipa';currentDay=0;app.innerHTML=viewIpa(hash==='ipa'?'intro':hash.slice(4))}
   else if(hash==='exams'){section='exams';currentDay=0;app.innerHTML=viewExams()}
   else if(hash==='lessons'){section='lessons';currentDay=0;app.innerHTML=viewLessons()}
   else if(hash==='vocab'){section='vocab';currentDay=0;app.innerHTML=viewVocab();fillVocab();$('#vq').oninput=fillVocab;$('#vw').onchange=fillVocab}
@@ -591,11 +685,13 @@ document.addEventListener('click',async e=>{
   const tb=e.target.closest('[data-theme-btn]');
   if(tb){theme=theme==='auto'?'dark':theme==='dark'?'light':'auto';try{theme==='auto'?localStorage.removeItem(TH):localStorage.setItem(TH,theme)}catch(x){}applyTheme();return}
   const tab=e.target.closest('[data-tab]');
-  if(tab){showTab(+tab.dataset.tab);return}
+  if(tab){showTab(+tab.dataset.tab,true);return}
   const gt=e.target.closest('[data-gotab]');
-  if(gt){showTab(+gt.dataset.gotab);const t=$('#tabs');if(t)t.scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(gt){showTab(+gt.dataset.gotab,true);return}
   const sd=e.target.closest('[data-stepdone]');
-  if(sd&&currentDay){const i=+sd.dataset.stepdone,a=stepsOf(currentDay).split('');a[i]=a[i]==='1'?'0':'1';setSteps(currentDay,a.join(''));if(a[i]==='1'&&i<3)showTab(i+1);return}
+  if(sd&&currentDay){const i=+sd.dataset.stepdone,a=stepsOf(currentDay).split('');a[i]=a[i]==='1'?'0':'1';setSteps(currentDay,a.join(''));if(a[i]==='1'&&i<3)showTab(i+1,true);return}
+  const pq=e.target.closest('[data-pq]');
+  if(pq){const v=pq.dataset.pq;if(v==='start'||v==='next')pqNext();else pqAnswer(+v);return}
   const g=e.target.closest('[data-grade]');
   if(g){gradeWeek(+g.dataset.grade,g.dataset.uid);return}
   if(e.target.closest('[data-reset]')){route(true);return}
@@ -622,6 +718,8 @@ document.addEventListener('click',async e=>{
   if(rv&&!e.target.closest('.spk')){const wm=rv.querySelector('.wm');if(wm)wm.classList.toggle('show')}
 });
 document.addEventListener('change',e=>{
+  const ip=e.target.closest('[data-ipaplan]');
+  if(ip){const a=(S.ipa||'0000000000').split('');a[+ip.dataset.ipaplan]=ip.checked?'1':'0';S.ipa=a.join('');save();const c=$('#ipacount');if(c){const n=a.filter(x=>x==='1').length;c.textContent=n+'/10';c.classList.toggle('ok',n===10)}return}
   if(e.target.matches('[data-act=hide]')){$('#vlist').classList.toggle('hide',e.target.checked);return}
   if(e.target.id==='vh'){$('#vl').classList.toggle('hide',e.target.checked)}
 });
@@ -631,7 +729,7 @@ document.addEventListener('keydown',e=>{
   if(!currentDay)return;
   if(e.key==='ArrowRight'&&currentDay<DAYS.length){location.hash='#day-'+(currentDay+1)}
   else if(e.key==='ArrowLeft'&&currentDay>1){location.hash='#day-'+(currentDay-1)}
-  else if(/^[1-4]$/.test(e.key))showTab(+e.key-1);
+  else if(/^[1-4]$/.test(e.key))showTab(+e.key-1,true);
 });
 
 /* ---------- Khởi động ---------- */
@@ -640,6 +738,7 @@ document.addEventListener('keydown',e=>{
   try{const r=await fetch('data.json');if(!r.ok)throw new Error('http '+r.status);D=await r.json()}
   catch(e){$('#app').innerHTML='<p>Không tải được nội dung bài học. Hãy tải lại trang.</p>';return}
   DAYS=D.weeks.flatMap(w=>w.days);
+  try{const r2=await fetch('ipa.json');if(r2.ok)IPA=await r2.json()}catch(e){}
   route();getTts();initDb();
 })();
 </script>

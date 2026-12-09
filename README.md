@@ -5,6 +5,7 @@ Khóa học TOEIC cơ bản cho người Việt: 8 tuần, 56 buổi, mỗi bu�
 - 560 từ vựng, mỗi từ có phiên âm IPA, tiếng Hàn, tiếng Việt và nút nghe phát âm
 - 41 bài giảng ngữ pháp (có bài phân tích câu: từ loại, cụm từ, thành phần câu)
 - 8 bài tập tuần chấm tự động, 7 bài đọc ngắn
+- Phần Phiên âm riêng: hướng dẫn đọc IPA cho người Việt, nghe mẫu, luyện tai
 - Luyện nghe: nhắc lại câu mẫu, chép chính tả, nghe từ chọn nghĩa
 - Tích hoàn thành từng buổi, tiến độ lưu trong trình duyệt (localStorage)
 
